@@ -3,16 +3,18 @@ from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from webdriver_manager.chrome import ChromeDriverManager
 import time
 
 # 设置浏览器驱动路径
-driver_path = "/Users/zhangshuhan/Downloads/chromedriver-mac-arm64/chromedriver"
-service = Service(driver_path)
+#driver_path = "/Users/zhangshuhan/Downloads/chromedriver-mac-arm64/chromedriver"
+#service = Service(driver_path)
+service = Service(ChromeDriverManager().install())
 driver = webdriver.Chrome(service=service)
 driver.maximize_window()
-driver.implicitly_wait(5) # Add a small implicit wait for stability
+driver.implicitly_wait(5)
 
-# 打开目标网站
+
 print("正在打开目标网站...")
 driver.get("https://tyggl.nankai.edu.cn/Views/User/UserChoose.html")
 
@@ -31,7 +33,7 @@ try:
     submit_button = wait.until(EC.element_to_be_clickable((By.ID, "iconxy")))
     print("正在将按钮滚动到视图中...")
     driver.execute_script("arguments[0].scrollIntoView(true);", submit_button)
-    time.sleep(0.5)
+    wait = WebDriverWait(driver, 1)
     wait.until(EC.element_to_be_clickable((By.ID, "iconxy"))).click()
     print("‘我已阅读’已成功点击！")
 
@@ -50,7 +52,7 @@ try:
     username_input.send_keys("2413157") 
 
     password_input = wait.until(EC.presence_of_element_located((By.ID, "password_password_input")))
-    password_input.send_keys("Sbjbbn007") 
+    password_input.send_keys("Sbjbbn007!") 
 
     # 点击统一身份认证平台“我已阅读”
     print("正在勾选统一认证平台的‘我已阅读’...")
@@ -83,36 +85,119 @@ try:
     court_button = wait.until(EC.element_to_be_clickable((By.XPATH, "//li[text()='津南羽毛球馆']")))
     court_button.click()
 
-    # 等待并选择日期
-    print("选择日期...")
-    # This XPath is hardcoded. You may want to make this dynamic in the future.
-    date_button = wait.until(EC.element_to_be_clickable((By.XPATH, "//li[span[text()='10-05']]")))
-    date_button.click()
+    
+        # 1. 配置您的场地偏好
+    FIRST_HOUR_PREFERENCES = [
+        {'court': '羽06', 'time': '14:00'},
+        {'court': '羽08', 'time': '14:00'},
+        {'court': '羽07', 'time': '14:00'},
+        {'court': '羽04', 'time': '14:00'},
+    ]
+    SECOND_HOUR_PREFERENCES = [
+        {'court': '羽07', 'time': '12:00'},
+        {'court': '羽08', 'time': '12:00'},
+        {'court': '羽04', 'time': '12:00'},
+        {'court': '羽02', 'time': '12:00'},
+    ]
 
-    # 等待并选择早上场地
-    print("选择时段...")
-    time_button = wait.until(EC.element_to_be_clickable((By.XPATH, "//li/a[span[text()='上午']]")))
-    time_button.click()
+    # 2. 配置您想预定的日期和时段
+    target_date = "11-29" 
+    target_period = "下午"
 
-    # 选择具体场地
-    print("选择具体场地和时间...")
-    venue_time_button = wait.until(EC.visibility_of_element_located((By.XPATH, "//li[@fieldname='羽02' and @begintime='9:00' and @endtime='10:00']")))
-    driver.execute_script("arguments[0].click();", venue_time_button)
-    print("选择成功")
 
-    # 确认预定
-    print("确认预定...")
-    confirm_button = wait.until(EC.element_to_be_clickable((By.ID, "atj")))
-    confirm_button.click()
+    print(f"选择日期: {target_date}...")
+    wait = WebDriverWait(driver, 10) 
+    loading_overlay_xpath = "//div[contains(@class, 'loading-block')]"
+    wait.until(EC.invisibility_of_element_located((By.XPATH, loading_overlay_xpath)))
+    wait.until(EC.visibility_of_element_located((By.XPATH,"//div[@class='datecontainer']")))
+    WebDriverWait(driver, 10).until(EC.element_to_be_clickable((By.XPATH, f"//li[span[text()='{target_date}']]"))).click()
 
-    # 提交预约订单
-    print("提交订单...")
-    confirm_button_xpath = "//a[contains(@class, 'primary') and text()='确定']"
-    submit_button = WebDriverWait(driver, 10).until(
-        EC.element_to_be_clickable((By.XPATH, confirm_button_xpath))
+    print(f"选择时段: {target_period}...")
+    wait = WebDriverWait(driver, 10) 
+    #loading_overlay_xpath = "//div[contains(@class, 'loading-block')]"
+    #wait.until(EC.invisibility_of_element_located((By.XPATH, loading_overlay_xpath)))
+    wait.until(EC.visibility_of_element_located((By.XPATH,"//ul[@class='flNavUl1 nyMainTA']")))
+    WebDriverWait(driver, 10).until(EC.element_to_be_clickable((By.XPATH, f"//li/a[span[text()='{target_period}']]"))).click()
+
+
+    print("\n--- 正在获取所有可用场地信息... ---")
+    available_elements_xpath = "//li[@fieldname and div[contains(@class,'kyd')]]"
+    available_elements = WebDriverWait(driver, 5).until(
+        EC.presence_of_all_elements_located((By.XPATH, available_elements_xpath))
     )
-    submit_button.click()
-    print("订单已提交！")
+
+    print("--- 以下是它看到的详细列表 ---")
+    for index, element in enumerate(available_elements):
+        fieldname = element.get_attribute('fieldname')
+        begintime = element.get_attribute('begintime')
+        # 获取class属性，看看是不是我们想要的'kyd'
+        inner_div_class = element.find_element(By.TAG_NAME, 'div').get_attribute('class')
+        print(f"  {index+1}: 场地='{fieldname}', 时间='{begintime}', 内部class='{inner_div_class}'")
+    print("--- 详细列表打印完毕 ---\n")
+
+    available_slots_map = {}
+    for element in available_elements:
+        fieldname = element.get_attribute('fieldname')
+        begintime = element.get_attribute('begintime')
+        available_slots_map[(fieldname, begintime)] = element
+    print(f"快照成功！发现 {len(available_slots_map)} 个可用时段。")
+    print("--- 正在根据您的偏好进行高速决策... ---")
+    slots_to_book_elements = []
+
+    # 决策第1个小时
+    print("决策第1个小时...")
+    for pref in FIRST_HOUR_PREFERENCES:
+        hour = int(pref['time'].split(':')[0])
+        start_time = f"{hour:02d}:00"
+        # 检查这个偏好是否在可用场地快照中
+        if (pref['court'], start_time) in available_slots_map:
+            print(f"决策成功: 找到第一个场地 {pref['court']} @ {start_time}")
+            slots_to_book_elements.append(available_slots_map[(pref['court'], start_time)])
+            break 
+            print("决策第1个小时完成。")    
+    # 决策第2个小时 (前提是已预定场地少于2个)
+    if len(slots_to_book_elements) < 2:
+        for pref in SECOND_HOUR_PREFERENCES:
+            # 检查是否与已决策的场地冲突
+            is_duplicate = False
+            if slots_to_book_elements:
+                existing_court = slots_to_book_elements[0].get_attribute('fieldname')
+                existing_time = slots_to_book_elements[0].get_attribute('begintime')
+                if pref['court'] == existing_court and pref['time'] == existing_time:
+                    is_duplicate = True
+            
+            if is_duplicate: continue
+
+            hour = int(pref['time'].split(':')[0])
+            start_time = f"{hour:02d}:00"
+            if (pref['court'], start_time) in available_slots_map:
+                print(f"决策成功: 找到第二个场地 {pref['court']} @ {start_time}")
+                slots_to_book_elements.append(available_slots_map[(pref['court'], start_time)])
+                break
+        
+    # 步骤4：瞬间执行点击
+    if slots_to_book_elements:
+        print("\n--- 决策完成，正在高速执行点击... ---")
+        for element_to_click in slots_to_book_elements:
+            court = element_to_click.get_attribute('fieldname')
+            time_str = element_to_click.get_attribute('begintime')
+            driver.execute_script("arguments[0].click();", element_to_click)
+            print(f"成功点击: {court} @ {time_str}")
+           
+
+        # 确认预定
+        print("确认预定...")
+        confirm_button = wait.until(EC.element_to_be_clickable((By.ID, "atj")))
+        confirm_button.click()
+
+        # 提交预约订单
+        print("提交订单...")
+        confirm_button_xpath = "//a[contains(@class, 'primary') and text()='确定']"
+        submit_button = WebDriverWait(driver, 10).until(
+            EC.element_to_be_clickable((By.XPATH, confirm_button_xpath))
+        )
+        submit_button.click()
+        print("订单已提交！")
 
 except Exception as e:
     print("在选场过程中出现错误：", e)

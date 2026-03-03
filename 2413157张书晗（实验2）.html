@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>羽毛球</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 字体 */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 sm:p-8 bg-gray-50 text-gray-800">
+
+    <!-- 主容器 -->
+    <div class="max-w-6xl mx-auto bg-white shadow-2xl rounded-2xl p-6 md:p-12 border-t-8 border-teal-700">
+        
+        <!-- 头部 H1 -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-teal-800 tracking-tight mb-4">
+                🏸 亲爱的毛毛球 🏸 
+            </h1>
+            <!-- P -->
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto italic">
+                探索羽毛球运动的魅力
+            </p>
+        </header>
+
+       <section class="mb-12">
+            <div class="p-6 bg-gradient-to-r from-teal-500 to-teal-700 rounded-2xl shadow-2xl text-center transform hover:scale-[1.01] transition duration-300">
+                <h2 class="text-white text-2xl md:text-3xl font-extrabold mb-4 tracking-wider">羽毛球：速度与技巧的完美结合</h2>
+                <div class="shuttlecock-animated">
+                    <!-- SVG代码 -->
+                    <?xml version="1.0"?><svg class="w-16 h-16 mx-auto" 
+                        id="Layer_1" 
+                        style="enable-background:new 0 0 256 256;" 
+                        version="1.1"
+                        viewBox="-5 -5 280 280" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"
+                        xmlns:xlink="http://www.w3.org/1999/xlink">
+                        <style type="text/css">
+                            .st0 {
+                                fill: none;
+                                stroke: #000000;
+                                stroke-width: 8;
+                                stroke-linejoin: round;
+                                stroke-miterlimit: 10;
+                            }
+                
+                            .st1 {
+                                fill: none;
+                                stroke: #000000;
+                                stroke-width: 8;
+                                stroke-miterlimit: 10;
+                            }
+                
+                            .st2 {
+                                fill: none;
+                                stroke: #000000;
+                                stroke-width: 8;
+                                stroke-miterlimit: 10;
+                                stroke-dasharray: 16, 16;
+                            }
+                
+                            .st3 {
+                                fill: none;
+                                stroke: #000000;
+                                stroke-width: 8;
+                                stroke-linecap: round;
+                                stroke-linejoin: round;
+                                stroke-miterlimit: 10;
+                            }
+                
+                            .st4 {
+                                display: none;
+                                fill: none;
+                                stroke: #000000;
+                                stroke-miterlimit: 10;
+                            }
+                        </style>
+                        <rect class="st4" height="240" width="240" x="8" y="8" />
+                        <g>
+                            <circle class="st0" cx="130.646" cy="82.456" r="15.411" />
+                            <polyline class="st0" points="198.332,87.088 143.789,116.132 103.171,107.741 57.668,67.044  " />
+                            <g>
+                                <ellipse class="st0" cx="105.004" cy="21.869" rx="18.415" ry="23.341"
+                                    transform="matrix(0.8037 0.5951 -0.5951 0.8037 33.6296 -58.1918)" />
+                                <line class="st0" x1="57.668" x2="90.993" y1="85.939" y2="40.934" />
+                            </g>
+                            <g>
+                                <path class="st0"
+                                    d="M135.602,43.156L135.602,43.156c-1.047-1.047-1.047-2.745,0-3.793l1.394-1.394l3.793,3.793l-1.394,1.394    C138.347,44.204,136.649,44.204,135.602,43.156z" />
+                                <line class="st3" x1="136.94" x2="141.82" y1="37.914" y2="30.077" />
+                                <line class="st3" x1="140.789" x2="148.626" y1="41.762" y2="36.882" />
+                            </g>
+                        </g>
+                        <path class="st0"
+                            d="M145,126v60l-27.269,64.13c-1.514,3.559-5.007,5.87-8.875,5.87h0c-6.428,0-11.057-6.171-9.259-12.342  L115.235,190l-28.345,24.947c-7.334,6.455-18.171,6.938-26.051,1.161l-28.704-21.045c-5.276-3.868-5.58-11.641-0.622-15.909l0,0  c3.523-3.032,8.653-3.291,12.462-0.627l25.484,17.817L98,172.5v-56.368" />
+                    </svg>
+                
+                </div>
+            </div>
+        </section>
+
+        <!--核心内容区 -->
+        <section class="mb-12">
+            <div class="rounded-xl shadow-2xl overflow-hidden">
+                <img src="https://cbgccdn.thecover.cn/DpycQNmnZxRiZyEXzvW1734074851914.jpg-cgwapimg.jpg" 
+                     alt="羽毛球比赛精彩瞬间横幅" 
+                     class="w-full h-auto object-cover max-h-85"
+                     onerror="this.onerror=null; this.src='https://cbgccdn.thecover.cn/DpycQNmnZxRiZyEXzvW1734074851914.jpg-cgwapimg.jpg';"
+                >
+            </div>
+        </section>
+        <!-- 1. 羽毛球项目介绍-->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-teal-600 mb-6 border-b-2 pb-2">羽毛球项目介绍</h2>
+            
+            <div id="project-nav" class="flex flex-wrap justify-center gap-4 mb-6 p-4 bg-gray-100 rounded-xl shadow-inner">
+            </div>
+
+            <div id="content-container" class="min-h-[300px] p-6 bg-white rounded-xl shadow-md border border-gray-200">
+                <p class="text-center text-gray-500 mt-12">请点击上方项目名称，查看详细介绍和传奇球员。</p>
+            </div>
+
+        </section>
+
+        <!-- 2. 顶级赛事（表格元素） -->
+        <section class="mb-12">
+            <div>
+                <h2 class="text-3xl font-bold text-teal-600 mb-6 border-b-2 pb-2">顶级赛事</h2>
+                <div class="overflow-x-auto rounded-lg shadow-md">
+                    <table class="min-w-full text-sm text-left text-gray-600">
+                        <thead class="text-xs text-white uppercase bg-teal-600">
+                            <tr>
+                                <th scope="col" class="py-3 px-6">赛事名称</th>
+                                <th scope="col" class="py-3 px-6">频率</th>
+                                <th scope="col" class="py-3 px-6">赛事简介</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-gray-50 border-b hover:bg-gray-100">
+                                <td class="py-4 px-6 font-medium text-gray-900">世界羽毛球锦标赛</td>
+                                <td class="py-4 px-6">每年一次</td>
+                                <td class="py-4 px-6">非奥运年羽坛的 “单项最高舞台”，与奥运会羽毛球单项赛并称为 “世界羽坛两大单项巅峰赛事”，是所有单打、双打选手的终极目标之一—— 获得世锦赛冠军即意味着成为该项目 “世界冠军”，是职业生涯的核心荣誉背书</td>
+                            </tr>
+                            <tr class="bg-white border-b hover:bg-gray-50">
+                                <td class="py-4 px-6 font-medium text-gray-900">苏迪曼杯</td>
+                                <td class="py-4 px-6">两年一次</td>
+                                <td class="py-4 px-6">全球唯一的男女混合团体赛事，被誉为 “羽坛团体世界杯”，其冠军代表一个国家羽毛球的 “综合最强实力”—— 不同于汤姆斯杯（男子团体）、尤伯杯（女子团体）仅侧重单一性别，苏迪曼杯需男女项目均具备顶尖水平才能夺冠。赛事结果直接反映一个国家羽坛的 “整体厚度”</td>
+                            </tr>
+                            <tr class="bg-gray-50 border-b hover:bg-gray-100">
+                                <td class="py-4 px-6 font-medium text-gray-900">全英公开赛</td>
+                                <td class="py-4 px-6">每年一次</td>
+                                <td class="py-4 px-6">历史最悠久的经典赛事，地位特殊，世界羽联世界巡回赛超级1000赛事之一</td>
+                            </tr>
+                            <tr class="bg-white border-b hover:bg-gray-50">
+                                <td class="py-4 px-6 font-medium text-gray-900">BWF 年终总决赛</td>
+                                <td class="py-4 px-6">每年一次</td>
+                                <td class="py-4 px-6">只邀请年末在世界羽联世界巡回赛排名前八名的选手参加，不同于世锦赛 “全球资格赛制”，年终总决赛的参赛选手均为 “全年表现最稳定的 top8”，相当于 “年度顶尖选手的集中较量”</td>
+                            </tr>
+                            <tr class="bg-gray-50 border-b hover:bg-gray-100">
+                                <td class="py-4 px-6 font-medium text-gray-900">马来西亚/印尼/中国 公开赛</td>
+                                <td class="py-4 px-6">每年一次</td>
+                                <td class="py-4 px-6">冠军可获得 12000-13500 分，能帮助选手快速提升世界排名，对于选手争取奥运会参赛资格具有重要意义</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <!-- 包含image元素-->
+        <section class="mb-12">
+            <div class="rounded-xl shadow-2xl overflow-hidden">
+                <img src="https://nexttrend.com.my/wp-content/uploads/2021/07/opening-10.jpg" 
+                     alt="羽毛球比赛精彩瞬间横幅" 
+                     class="w-full h-auto object-cover max-h-100"
+                     onerror="this.onerror=null; this.src='https://nexttrend.com.my/wp-content/uploads/2021/07/opening-10.jpg';"
+                >
+            </div>
+        </section>
+        <!-- 3. 经典回放（超链接元素）-->
+        <section class="mb-12 p-8 bg-teal-50 rounded-xl shadow-xl">
+            <h2 class="text-3xl font-bold text-teal-700 mb-6 border-b-2 pb-2 border-teal-300">经典比赛回放</h2>
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-700 mb-4 text-center">精选史诗对决</h3>
+                    <p class="mb-4 text-gray-600 text-center">点击下方链接，回顾那些载入史册的经典战役。</p>
+                    <div class="flex flex-col space-y-4">
+                        <!-- 链接 1 -->
+                        <a href="https://www.bilibili.com/video/BV1xL411z7eX/?share_source=copy_web&vd_source=994f43886715354917ca859299f3b9a0" target="_blank" 
+                           class="block w-full text-center py-3 bg-teal-600 text-white rounded-lg shadow-md hover:bg-teal-700 transition duration-300">
+                           林丹 vs 李宗伟 (2012 奥运决赛) &rarr;
+                        </a>
+                        <!-- 链接 2 -->
+                         <a href="https://v.youku.com/v_show/id_XNjM2NzE4NDcxNg==.html?spm=a2hkm.8166622.PhoneSokuUgc_31.dscreenshot&playMode=pugv&frommaciku=1" target="_blank" 
+                           class="block w-full text-center py-3 bg-teal-600 text-white rounded-lg shadow-md hover:bg-teal-700 transition duration-300">
+                           中国队 vs 韩国队 (2023苏迪曼杯) &rarr;
+                        </a>
+                        <!-- 链接 3 -->
+                         <a href="https://www.bilibili.com/video/BV1sM4y1e7aT/?share_source=copy_web&vd_source=994f43886715354917ca859299f3b9a0" target="_blank" 
+                           class="block w-full text-center py-3 bg-teal-600 text-white rounded-lg shadow-md hover:bg-teal-700 transition duration-300">
+                           
+                           桃田贤斗 vs 安赛龙 (2019 全英公开赛) &rarr;
+                        </a>
+                    </div>
+                </div>
+        </section>
+
+        <!-- 脚注 -->
+        <footer class="mt-12 pt-6 border-t border-gray-300 text-center text-sm text-gray-500">
+            <p>&copy; 张书晗2413157  数据可视化作业</p>
+        </footer>
+
+    </div>
+
+    <!-- JavaScript 逻辑块 -->
+    <script>
+        //羽毛球项目
+       const badmintonData = {
+            "MS": {
+                name: "男子单打",
+                color: "indigo",
+                bio: "男子单打是一项集聚了速度与美观的项目，考验球员的体力、爆发力、战术部署和心理素质，是羽毛球运动中最具观赏性的单项之一。",
+                players: [
+                    { 
+                        name: "林丹 (Lin Dan)", 
+                        bio: "简介：羽坛史上第一位“双圈全满贯”得主，被誉为“超级丹”，是男子单打历史上的GOAT (Greatest of All Time) 之一。 他的技术全面、进攻凶猛，同时具备超强的心理素质和抗压能力，统治了羽坛多年。" ,
+                        photoUrl:"https://y1.ifengimg.com/a/2015_44/592524ab2f23a4b.jpg"
+                    },
+                    { 
+                        name: "李宗伟 (Lee Chong Wei)", 
+                        bio: "简介：与林丹并称“绝代双骄”，是世界羽坛的传奇人物，以其超强的速度、精湛的防守和永不放弃的精神著称。 虽然多次在世界大赛决赛中惜败于林丹等对手，未能获得奥运会和世锦赛金牌，但其长期位居世界第一（曾连续199周保持榜首，总计349周），69个国际赛事男单冠军证明了其超凡的统治力。" ,
+                        photoUrl:"https://zdimg.lifeweek.com.cn/bg/20180925/1537865536115vlylz.jpg"
+                    },
+                    { 
+                        name: "桃田贤斗 (Kento Momota)", 
+                        bio: "简介：曾创下惊人的单赛季11胜纪录，打破了世界纪录，2届世锦赛男单冠军，曾是男子单打的顶尖选手，以其无懈可击的防守、精准的控制和多变的假动作著称，曾长时间占据世界第一。在经历车祸等事件后，状态有所起伏，但仍是羽坛的一线名将。" ,
+                        photoUrl:"https://imgq.tiyushe.com/upload/2020/03/21/17325154093.jpg_X_RESIZE_650_0.jpg.webp"
+                    },
+
+                ]
+            },
+            "WS": {
+                name: "女子单打",
+                color: "pink",
+                bio: "更注重耐力、节奏变化和多拍相持，女单比赛的战术布局往往更加精妙，对体能分配要求极高。",
+                players: [
+                    { 
+                        name: "山口茜 (Akane Yamaguchi)",
+                        bio: "简介：日本女单的代表人物，世锦赛三连冠，以强大的后场进攻和出色的体能著称，是现代女单的典型代表。" ,
+                        photoUrl:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTv8xM1WyGTqXLx_7qx7K4iOOT44GBKFY1bSQ&s"
+                    },
+                    { 
+                        name: "安洗莹", 
+                        bio: "简介：韩国女单的代表人物，大满贯选手，2024年巴黎奥运会女单金牌，1届世锦赛女单冠军 (2023)。世界羽联巡回赛历史上最年轻的超级750赛、超级1000赛和年终总决赛冠军得主。2023年被评为世界羽联年度最佳女子运动员。" ,
+                        photoUrl:"https://dam.mediacorp.sg/image/upload/s--i1iYuRO4--/f_auto,q_auto/c_fill,g_auto,h_480,w_480/v1/8world/images/2024/08/03/000_369a66g.jpg?itok=RQA2XIln"
+                    }
+                ]
+            },
+            "MD": {
+                name: "男子双打",
+                color: "teal",
+                bio: "强调前后站位轮转、默契配合和暴力进攻，是羽毛球比赛中速度最快的单项，扣杀和挡网是得分关键。",
+                players: [
+                    { 
+                        name: "蔡赟/傅海峰", 
+                        bio: "简介：中国羽毛球男双的传奇组合，全满贯组合，男双项目“四大天王”时代的代表，1届奥运会金牌 (2012年伦敦)，4届世锦赛冠军 (2006, 2009, 2010, 2011)，实现世锦赛三连冠，并成为首对四次夺得世锦赛男双冠军的组合。" ,
+                        photoUrl:"https://bts-image.xyzcdn.net/aHR0cHM6Ly9pbWFnZS54eXpjZG4ubmV0L0ZzeG5jUDJRMjVZZW1BV25QMlkzLUtpYTdzQkwucG5n.png"
+                    },
+                    { 
+                        name: "李俊慧/刘雨辰", 
+                        bio: "简介：中国羽毛球男双的代表组合，以快速的网前技术与后场进攻著称。" ,
+                        photoUrl:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrq124HlFfKVCGa5ueAQse1tpjPkoP0cfVSA&s"
+                    }
+                ]
+            },
+            "WD": {
+                name: "女子双打",
+                color: "yellow",
+                bio: "特点是中前场的细腻控制和网前争夺，对发接发质量要求极高，强调平抽挡和组织进攻。",
+                players: [
+                    { 
+                        name: "陈清晨/贾一凡", 
+                        bio: "简介：中国羽毛球女双的代表组合，全满贯组合，巴黎奥运会冠军，4届世锦赛冠军 (2017, 2021, 2022, 2023)，是世锦赛历史上首对实现三连冠、总共夺得四冠的女双组合。" ,
+                        photoUrl:"https://ori.hangzhou.com.cn/ornews/images/2023-12/16/12c19206-9b0b-4009-a292-75adaeec3266.png"
+                    },
+                    { 
+                        name: "葛菲/顾俊", 
+                        bio: "简介：中国女子双打“黄金时代”的开创者，被誉为“天下第一双”，在90年代末到2000年初几乎处于不败之地，统治了世界羽坛。大满贯：2届奥运会女双金牌 (1996年亚特兰大, 2000年悉尼)。2届世锦赛女双冠军 (1997, 1999)。葛菲还获得了1届世锦赛混双冠军 (1997)，是少有的双线世界冠军。" ,
+                        photoUrl:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR19NpubKd38XoV6dTc4hUKyIdiA1LdLpGQqQ&s"
+                    }
+                ]
+            },
+            "XD": {
+                name: "混合双打",
+                color: "red",
+                bio: "要求男选手后场进攻，女选手前场组织，是男女协作和精准分工的典范，考验战术和对位的执行力。",
+                players: [
+                    { name: "郑思维/黄雅琼", 
+                    bio: "简介：世界混合双打历史级别的组合，被称为“雅思”，曾长期统治混双项目，是羽坛公认的顶尖混双之一，已完成“超级全满贯”的伟业，集奥运会、世锦赛、亚运会、亚锦赛、全英赛、年终总决赛等所有主要赛事冠军于一身。" ,
+                    photoUrl:"https://p4.itc.cn/q_70/images01/20230827/3bd51375e1614ca7aaa0229b10bf0eee.jpeg"
+                },
+                    { name: "张楠/赵芸蕾", 
+                    bio: "简介：大满贯：1届奥运会混双金牌 (2012年伦敦)，3届世锦赛混双冠军 (2011, 2014, 2015)。赵芸蕾更达成“双线大满贯”的罕见成就：她同时获得了1届奥运会女双金牌 (2012年伦敦) 和2届世锦赛女双冠军，是羽坛历史上第一位同时获得奥运会女双和混双金牌的运动员。" ,
+                    photoUrl:"https://orientaldaily.on.cc/cnt/sport/20120805/photo/0805-00286-015b1.jpg"
+                }
+                ]
+            }
+        };
+
+        let currentProject = null;
+        const contentContainer = document.getElementById('content-container');
+        const projectNav = document.getElementById('project-nav');
+
+
+        //五个项目名称按钮 (Level 0)
+        function initProjectSection() {
+            projectNav.innerHTML = '';
+            Object.keys(badmintonData).forEach(id => {
+                const data = badmintonData[id];
+                const button = document.createElement('button');
+                button.className = `px-6 py-2 rounded-full font-semibold text-white transition duration-300 
+                                    bg-${data.color}-600 hover:bg-${data.color}-700 shadow-md hover:shadow-lg`;
+                button.textContent = data.name;
+                // 点击按钮进入 项目简介 / 传奇球员（ Level 1） 菜单
+                button.onclick = () => showProjectMenu(id);
+                projectNav.appendChild(button);
+            });
+            contentContainer.innerHTML = '<p class="text-center text-gray-500 mt-12">请点击上方项目名称，查看详细介绍和传奇球员。</p>';
+        }
+
+
+        //二级菜单：项目简介 / 传奇球员 (Level 1)
+        function showProjectMenu(projectId) {
+            currentProject = projectId;
+            const project = badmintonData[projectId];
+            let html = `
+                <h3 class="text-3xl font-bold text-${project.color}-700 mb-6 border-b-2 border-${project.color}-300 pb-2">${project.name}</h3>
+                <div class="flex flex-wrap gap-4 mb-6">
+                    <button onclick="showProjectBio('${projectId}')" 
+                            class="px-8 py-3 rounded-lg font-bold text-white bg-gray-300 hover:bg-gray-400 transition duration-300 shadow-md">
+                        项目简介
+                    </button>
+                    <button onclick="showPlayers('${projectId}')" 
+                            class="px-8 py-3 rounded-lg font-bold text-white bg-gray-300 hover:bg-gray-400 transition duration-300 shadow-md">
+                        传奇球员
+                    </button>
+                </div>
+            `;
+            html += showProjectBio(projectId, true);
+            contentContainer.innerHTML = html;
+        }
+
+
+        //项目简介内容
+        function showProjectBio(projectId, isInitial = false) {
+            const project = badmintonData[projectId];
+            const bioHtml = `
+                <div id="dynamic-content" class="p-4 bg-${project.color}-50 rounded-lg shadow-inner">
+                    <h4 class="text-xl font-semibold text-${project.color}-800 mb-2">项目简介：${project.name}</h4>
+                    <p class="text-gray-700">${project.bio}</p>
+                </div>
+            `;
+            
+            if (isInitial) {
+                return bioHtml;
+            } else {
+                const dynamicContent = document.getElementById('dynamic-content');
+                if (dynamicContent) {
+                    dynamicContent.outerHTML = bioHtml;
+                } else {
+                    showProjectMenu(projectId);
+                }
+            }
+        }
+
+        //传奇球员按钮（ 列表元素 ）
+        function showPlayers(projectId) {
+            const project = badmintonData[projectId];
+            
+            let playerButtons = project.players.map(player => `
+                <button onclick="showPlayerBio('${projectId}', '${player.name}')"
+                        class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition duration-200 shadow-sm">
+                    ${player.name.split(' (')[0]}
+                </button>
+            `).join('');
+
+            const playersHtml = `
+                <div id="dynamic-content" class="p-4 bg-${project.color}-50 rounded-lg shadow-inner">
+                    <h4 class="text-xl font-semibold text-${project.color}-800 mb-4">传奇球员列表</h4>
+                    <div class="flex flex-wrap gap-3">
+                        ${playerButtons}
+                    </div>
+                </div>
+            `;
+
+            const dynamicContent = document.getElementById('dynamic-content');
+            if (dynamicContent) {
+                dynamicContent.outerHTML = playersHtml;
+            } else {
+                 showProjectMenu(projectId);
+            }
+        }
+
+        //球员的简介 (Level 3) 
+        function showPlayerBio(projectId, playerName) {
+            const project = badmintonData[projectId];
+            const player = project.players.find(p => p.name === playerName);
+
+            if (!player) return;
+
+            const playerBioHtml = `
+                <div id="dynamic-content" class="p-5 bg-${project.color}-100 border-l-4 border-${project.color}-500 rounded-lg shadow-md">
+                    
+                    <div class="flex flex-col sm:flex-row gap-6 items-start">
+                        <!-- 球员照片 (Img 元素) -->
+                        ${player.photoUrl ? `
+                            <img src="${player.photoUrl}" 
+                                 alt="${player.name}" 
+                                 class="w-full sm:w-48 h-auto object-cover rounded-xl shadow-lg flex-shrink-0">
+                        ` : ''}
+
+                        <!-- 简介和按钮 -->
+                        <div>
+                            <h4 class="text-2xl font-bold text-${project.color}-800 mb-2">${player.name}</h4>
+                            <p class="text-gray-700 mt-2 leading-relaxed">${player.bio}</p>
+                            <button onclick="showPlayers('${projectId}')" 
+                                    class="mt-4 px-4 py-2 text-sm bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition duration-200 shadow-sm">
+                                &larr; 返回球员列表
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            `;
+            const dynamicContent = document.getElementById('dynamic-content');
+            if (dynamicContent) {
+                dynamicContent.outerHTML = playerBioHtml;
+            } else {
+                showProjectMenu(projectId);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            initProjectSection(); 
+        });
+    </script>
+</body>
+</html>
